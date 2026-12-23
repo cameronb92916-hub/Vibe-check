@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBE CHECK ♡</title>
+  <style>
+    :root {
+      --ink:#211b29; --muted:#756b80; --paper:#fffaff;
+      --pink:#ff9fce; --lilac:#c8a9ff; --blue:#9bdcff;
+      --lime:#d5ff9f; --line:#eadff0;
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:Inter,ui-rounded,"Arial Rounded MT Bold",Arial,sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%,#ffd5e9 0,transparent 28%),
+        radial-gradient(circle at 92% 80%,#d9ceff 0,transparent 30%),
+        #f8f1ff;
+      padding:24px;
+    }
+    button { font:inherit; cursor:pointer }
+    .shell { max-width:900px; margin:0 auto }
+    header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px }
+    .logo { font-weight:1000; letter-spacing:-1px; font-size:20px }
+    .logo span { color:#a46bd5 }
+    .tag { font-size:11px; font-weight:900; letter-spacing:1.5px; background:#fff9; padding:9px 13px; border:1px solid #fff; border-radius:30px }
+    .card {
+      background:#fffdfbde; border:1px solid #fff; border-radius:28px;
+      padding:clamp(22px,5vw,48px); box-shadow:0 18px 60px #4b32651a;
+      backdrop-filter:blur(12px);
+    }
+    .eyebrow { color:#9a65bd; font-size:11px; font-weight:1000; letter-spacing:2px; text-transform:uppercase }
+    h1 { font-size:clamp(38px,8vw,72px); line-height:.98; letter-spacing:-4px; margin:14px 0 }
+    h2 { font-size:clamp(25px,5vw,38px); letter-spacing:-1.5px; margin:10px 0 }
+    p { color:var(--muted); line-height:1.6 }
+    .hero-art { display:flex; gap:10px; margin:28px 0; flex-wrap:wrap }
+    .sticker { padding:14px 18px; border-radius:16px; font-size:25px; transform:rotate(-3deg); box-shadow:0 5px 0 #211b2910 }
+    .sticker:nth-child(2) { transform:rotate(3deg); background:var(--lilac) }
+    .sticker:nth-child(3) { transform:rotate(-2deg); background:var(--lime) }
+    .sticker:nth-child(4) { transform:rotate(4deg); background:var(--blue) }
+    .primary {
+      border:0; border-radius:999px; padding:15px 24px; font-weight:950;
+      color:#211b29; background:linear-gradient(100deg,var(--pink),var(--lilac));
+      box-shadow:0 6px 0 #b68acb; transition:.18s;
+    }
+    .primary:hover { transform:translateY(-2px); box-shadow:0 8px 0 #b68acb }
+    .primary:active { transform:translateY(3px); box-shadow:0 2px 0 #b68acb }
+    .topline { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:18px }
+    .progress { height:9px; border-radius:20px; background:#eee5f3; overflow:hidden; margin-bottom:28px }
+    .progress > div { height:100%; width:0; background:linear-gradient(90deg,var(--pink),#a98aff); transition:width .3s }
+    .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin:24px 0 }
+    .choice {
+      text-align:left; min-height:112px; border:2px solid var(--line); border-radius:18px;
+      background:#fff; padding:18px; color:var(--ink); transition:.18s;
+    }
+    .choice:hover { transform:translateY(-3px); border-color:#c49ae9; box-shadow:0 8px 20px #5c3b7712 }
+    .choice.selected { border-color:#a46bd5; background:#f6edff; box-shadow:0 0 0 3px #c8a9ff44 }
+    .choice .emoji { display:block; font-size:30px; margin-bottom:10px }
+    .choice strong { display:block; font-size:15px }
+    .choice small { display:block; color:var(--muted); margin-top:5px; line-height:1.35 }
+    .actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px }
+    .text-btn { background:transparent; border:0; color:var(--muted); font-weight:800; padding:12px }
+    .text-btn:hover { color:var(--ink) }
+    .result { border-radius:22px; padding:clamp(22px,5vw,40px); background:linear-gradient(135deg,#ffd4e9,#d9c8ff 55%,#c4edff); }
+    .result .big { font-size:clamp(64px,13vw,110px); line-height:1; margin:16px 0 }
+    .result h2 { font-size:clamp(32px,7vw,55px); margin:0 }
+    .result p { color:#40344d; max-width:560px }
+    .traits { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 }
+    .trait { background:#fff9; border:1px solid #fff; padding:9px 13px; border-radius:30px; font-size:12px; font-weight:900 }
+    .result-note { background:#fff9; padding:16px; border-radius:15px; color:#40344d; line-height:1.5 }
+    .hidden { display:none !important }
+    footer { text-align:center; color:#897f92; font-size:11px; margin:18px }
+    @media(max-width:560px) {
+      body { padding:13px }
+      header { margin-bottom:14px }
+      .choices { grid-template-columns:1fr }
+      .choice { min-height:88px }
+      h1 { letter-spacing:-2.5px }
+      .card { border-radius:22px }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo">VIBE CHECK <span>♡</span></div>
+      <div class="tag">THE 35-QUESTION VIBE TEST</div>
+    </header>
+
+    <main class="card">
+      <section id="welcome">
+        <div class="eyebrow">A LITTLE QUIZ • A LOT OF PERSONALITY</div>
+        <h1>What's your<br><span style="color:#a46bd5">vibe?</span></h1>
+        <p>35 questions. Four possible vibes. Pick what feels most like you and see your vibe reveal!</p>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sticker" style="background:#ffb9d9">✿</div>
+          <div class="sticker">★</div>
+          <div class="sticker">♫</div>
+          <div class="sticker">☾</div>
+        </div>
+        <button class="primary" id="startBtn">TAKE THE QUIZ →</button>
+      </section>
+
+      <section id="quiz" class="hidden">
+        <div class="topline">
+          <div class="eyebrow" id="questionCount">QUESTION 1 OF 35</div>
+          <div class="eyebrow" id="percent">14%</div>
+        </div>
+        <div class="progress"><div id="progressFill"></div></div>
+        <h2 id="questionTitle"></h2>
+        <p id="questionHint"></p>
+        <div class="choices" id="choices"></div>
+        <div class="actions">
+          <button class="text-btn" id="backBtn">← Back</button>
+          <button class="primary" id="nextBtn" disabled> NEXT → </button>
+        </div>
+      </section>
+
+      <section id="resultSection" class="hidden">
+        <div class="eyebrow">YOUR VIBE HAS BEEN REVEALED</div>
+        <div class="result" id="resultCard">
+          <div class="eyebrow">OFFICIAL VIBE CHECK</div>
+          <div class="big" id="resultEmoji">✦</div>
+          <h2 id="resultName">The Main Character</h2>
+          <p id="resultDescription"></p>
+          <div class="traits" id="resultTraits"></div>
+          <div class="result-note" id="resultNote"></div>
+        </div>
+        <div class="actions">
+          <button class="text-btn" id="restartBtn">↻ Start over</button>
+          <button class="primary" id="shareBtn">SHARE MY VIBE ↗</button>
+        </div>
+        <p id="shareStatus" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer>MADE FOR FUN • TRUST YOUR VIBE ♡</footer>
+  </div>
+  <script>
+// VIBE CHECK ♡ — quiz logic
+const questions = [
+  {
+    "title": "Pick your ideal Saturday.",
+    "hint": "No schedules, just vibes.",
+    "choices": [
+      {
+        "emoji": "🛍️",
+        "title": "Explore somewhere new",
+        "detail": "A little adventure.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🎧",
+        "title": "Wander with music",
+        "detail": "A soundtrack kind of day.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎨",
+        "title": "Make a project",
+        "detail": "Create something cool.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🧸",
+        "title": "Stay cozy at home",
+        "detail": "Comfort is calling.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream bedroom detail.",
+    "hint": "The little thing that makes it yours.",
+    "choices": [
+      {
+        "emoji": "💿",
+        "title": "CDs and colorful posters",
+        "detail": "A wall with personality.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌙",
+        "title": "Soft lights and a music corner",
+        "detail": "A whole atmosphere.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "📰",
+        "title": "Collages and layered art",
+        "detail": "Collected and original.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🩷",
+        "title": "Plushies and pastel details",
+        "detail": "A happy little space.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Your playlist is mostly…",
+    "hint": "Go with your first instinct.",
+    "choices": [
+      {
+        "emoji": "💃",
+        "title": "Big confidence songs",
+        "detail": "Entrance music energy.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🎸",
+        "title": "Indie discoveries",
+        "detail": "Songs that feel like a movie.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🥁",
+        "title": "Alt and bold sounds",
+        "detail": "A little edge.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "☁️",
+        "title": "Dreamy feel-good music",
+        "detail": "Soft sounds and sweet moods.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a weekend outfit mood.",
+    "hint": "No rules, just a vibe.",
+    "choices": [
+      {
+        "emoji": "✨",
+        "title": "A statement look",
+        "detail": "Fun details and confidence.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "👖",
+        "title": "Effortless and vintage",
+        "detail": "Easygoing and unique.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🧷",
+        "title": "Graphic tee and layers",
+        "detail": "Creative edge.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🎀",
+        "title": "Comfy and cute",
+        "detail": "Favorite cozy pieces.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a color combination.",
+    "hint": "Which one belongs on your moodboard?",
+    "choices": [
+      {
+        "emoji": "💗",
+        "title": "Pink + silver",
+        "detail": "Shiny and playful.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🩵",
+        "title": "Blue + cream",
+        "detail": "Calm and dreamy.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🖤",
+        "title": "Black + burgundy",
+        "detail": "Moody and bold.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "💜",
+        "title": "Lavender + butter yellow",
+        "detail": "Sweet and sunny.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick your ideal photo dump.",
+    "hint": "Your camera roll tells a story.",
+    "choices": [
+      {
+        "emoji": "📸",
+        "title": "Friends, outfits, and fun",
+        "detail": "Main-character memories.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌆",
+        "title": "Sunsets and little moments",
+        "detail": "Finding beauty everywhere.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎞️",
+        "title": "Blurry pics and details",
+        "detail": "Unfiltered creative energy.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🌷",
+        "title": "Cute moments and cozy corners",
+        "detail": "A collection of happy things.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream vacation.",
+    "hint": "Where would your mind wander?",
+    "choices": [
+      {
+        "emoji": "🎡",
+        "title": "A busy city adventure",
+        "detail": "Something happening everywhere.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🏕️",
+        "title": "A quiet cabin or seaside town",
+        "detail": "Slow days and exploring.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎸",
+        "title": "A music or art festival",
+        "detail": "Creative energy all around.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🏡",
+        "title": "A cute relaxing getaway",
+        "detail": "Peaceful and comfy.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a favorite kind of weather.",
+    "hint": "Imagine looking out the window.",
+    "choices": [
+      {
+        "emoji": "☀️",
+        "title": "Bright sunny skies",
+        "detail": "Instant good mood.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌫️",
+        "title": "Misty and cloudy",
+        "detail": "A little cinematic.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "⛈️",
+        "title": "Thunderstorms",
+        "detail": "Dramatic atmosphere.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🌤️",
+        "title": "Warm gentle sunshine",
+        "detail": "Soft and peaceful.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Your perfect snack break?",
+    "hint": "Choose the little treat.",
+    "choices": [
+      {
+        "emoji": "🍓",
+        "title": "A fun colorful treat",
+        "detail": "Cute and exciting.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🍵",
+        "title": "Tea and something simple",
+        "detail": "A quiet little ritual.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🍿",
+        "title": "A salty crunchy snack",
+        "detail": "Movie-night energy.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🍪",
+        "title": "Fresh cookies",
+        "detail": "Cozy happiness.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a creative hobby.",
+    "hint": "What sounds the most fun?",
+    "choices": [
+      {
+        "emoji": "💅",
+        "title": "Styling and decorating",
+        "detail": "Make everything pop.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "📷",
+        "title": "Photography",
+        "detail": "Catch little moments.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎨",
+        "title": "Drawing or making edits",
+        "detail": "Turn ideas into art.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🧶",
+        "title": "Crafts and journaling",
+        "detail": "Make something comforting.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a movie-night vibe.",
+    "hint": "The atmosphere matters.",
+    "choices": [
+      {
+        "emoji": "🎬",
+        "title": "Big fun blockbuster",
+        "detail": "A whole event.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌌",
+        "title": "Thoughtful indie movie",
+        "detail": "Something to think about.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🕸️",
+        "title": "Mystery or spooky story",
+        "detail": "A little suspense.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🍿",
+        "title": "Feel-good favorite",
+        "detail": "Comfort watch forever.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "What would your dream phone case look like?",
+    "hint": "A tiny accessory with personality.",
+    "choices": [
+      {
+        "emoji": "✨",
+        "title": "Glittery and bold",
+        "detail": "Hard to miss.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌿",
+        "title": "Simple with a nature design",
+        "detail": "Quietly cool.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🖤",
+        "title": "Dark with stickers",
+        "detail": "A little edgy.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🐻",
+        "title": "Pastel with cute charms",
+        "detail": "Sweet and cheerful.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a perfect hangout.",
+    "hint": "Who or what is around you?",
+    "choices": [
+      {
+        "emoji": "🎳",
+        "title": "A lively group outing",
+        "detail": "Lots of laughs.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "☕",
+        "title": "A relaxed one-on-one chat",
+        "detail": "Good conversation.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🛹",
+        "title": "A creative spontaneous plan",
+        "detail": "See where the day goes.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🧁",
+        "title": "A cozy hangout at home",
+        "detail": "Snacks and comfort.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream pet personality.",
+    "hint": "Which energy would you love?",
+    "choices": [
+      {
+        "emoji": "🐶",
+        "title": "Playful and outgoing",
+        "detail": "Always ready for fun.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🐈",
+        "title": "Independent and curious",
+        "detail": "Does their own thing.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🐦‍⬛",
+        "title": "Mysterious and clever",
+        "detail": "A little unusual.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🐰",
+        "title": "Gentle and cuddly",
+        "detail": "Sweet company.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a school-supply aesthetic.",
+    "hint": "Even notebooks have a vibe.",
+    "choices": [
+      {
+        "emoji": "🖊️",
+        "title": "Bright colors and fun pens",
+        "detail": "Make it pop.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "📓",
+        "title": "Minimal and organized",
+        "detail": "Simple and thoughtful.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🗒️",
+        "title": "Doodles and stickers everywhere",
+        "detail": "Creative chaos.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🌸",
+        "title": "Pastel folders and cute notes",
+        "detail": "Soft and pretty.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream concert experience.",
+    "hint": "Imagine the lights go down.",
+    "choices": [
+      {
+        "emoji": "🎤",
+        "title": "Huge crowd singing along",
+        "detail": "Big unforgettable energy.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌙",
+        "title": "Small venue and favorite band",
+        "detail": "Close and personal.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎸",
+        "title": "Loud alternative show",
+        "detail": "All the energy.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🫶",
+        "title": "A feel-good show with friends",
+        "detail": "Happy memories.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a way to spend a free afternoon.",
+    "hint": "No obligations today.",
+    "choices": [
+      {
+        "emoji": "🛒",
+        "title": "Go out and browse",
+        "detail": "See what you find.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "📚",
+        "title": "Read or listen to music",
+        "detail": "Get lost in your own world.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "✂️",
+        "title": "Start a random project",
+        "detail": "Make something unexpected.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🛋️",
+        "title": "Relax and recharge",
+        "detail": "Take it easy.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream room scent.",
+    "hint": "What would your space smell like?",
+    "choices": [
+      {
+        "emoji": "🍓",
+        "title": "Fruity and bright",
+        "detail": "Fresh and fun.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌲",
+        "title": "Rain or fresh pine",
+        "detail": "Quiet and outdoorsy.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🔥",
+        "title": "Cedar and smoky notes",
+        "detail": "Deep and dramatic.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🍦",
+        "title": "Vanilla and warm sugar",
+        "detail": "Sweet and cozy.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick your favorite kind of art.",
+    "hint": "Which would you stop to look at?",
+    "choices": [
+      {
+        "emoji": "🎭",
+        "title": "Bold pop art",
+        "detail": "Color and personality.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🖼️",
+        "title": "Peaceful landscapes",
+        "detail": "A place to daydream.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🧩",
+        "title": "Abstract mixed media",
+        "detail": "Unexpected and expressive.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🌼",
+        "title": "Cute illustrations",
+        "detail": "Warm and cheerful.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream superpower.",
+    "hint": "Just for fun.",
+    "choices": [
+      {
+        "emoji": "⚡",
+        "title": "Super speed",
+        "detail": "Always on the move.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🦋",
+        "title": "Talk to animals",
+        "detail": "Understand another world.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🪄",
+        "title": "Create anything from imagination",
+        "detail": "Make ideas real.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "✨",
+        "title": "Make everyone feel happy",
+        "detail": "Spread good energy.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a notebook cover.",
+    "hint": "What would you grab first?",
+    "choices": [
+      {
+        "emoji": "💖",
+        "title": "Shiny and colorful",
+        "detail": "A little extra.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌊",
+        "title": "Ocean or sky photography",
+        "detail": "Open and peaceful.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "📰",
+        "title": "Graphic black-and-white collage",
+        "detail": "Distinctive and bold.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🐱",
+        "title": "Cute pastel illustration",
+        "detail": "Friendly and sweet.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Your ideal morning starts with…",
+    "hint": "Ease into the day.",
+    "choices": [
+      {
+        "emoji": "🎶",
+        "title": "A hype playlist",
+        "detail": "Ready to go.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌅",
+        "title": "A quiet moment by the window",
+        "detail": "Take it all in.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "📝",
+        "title": "Writing down random ideas",
+        "detail": "Mind already creating.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🥞",
+        "title": "A cozy breakfast",
+        "detail": "A gentle start.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream place to explore.",
+    "hint": "Where would you wander?",
+    "choices": [
+      {
+        "emoji": "🎠",
+        "title": "A colorful amusement park",
+        "detail": "Excitement everywhere.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌳",
+        "title": "A forest trail",
+        "detail": "Peace and discovery.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🏙️",
+        "title": "An artsy city neighborhood",
+        "detail": "Murals and hidden spots.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🏖️",
+        "title": "A quiet beach",
+        "detail": "Relax and recharge.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a favorite celebration detail.",
+    "hint": "What makes it memorable?",
+    "choices": [
+      {
+        "emoji": "🎉",
+        "title": "Music and dancing",
+        "detail": "Bring on the fun.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "📷",
+        "title": "Candid photos",
+        "detail": "Little moments to keep.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎨",
+        "title": "DIY decorations",
+        "detail": "Make it one of a kind.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🍰",
+        "title": "A sweet treat with people",
+        "detail": "Simple happy memories.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a fictional world to visit.",
+    "hint": "Imagine stepping through a door.",
+    "choices": [
+      {
+        "emoji": "🌈",
+        "title": "A colorful magical city",
+        "detail": "Full of surprises.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌲",
+        "title": "An enchanted forest",
+        "detail": "Quiet and mysterious.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🏰",
+        "title": "A strange creative kingdom",
+        "detail": "Unusual and fascinating.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "☁️",
+        "title": "A cloud-top village",
+        "detail": "Peaceful and dreamy.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a favorite type of accessory.",
+    "hint": "The finishing touch.",
+    "choices": [
+      {
+        "emoji": "💎",
+        "title": "Sparkly statement pieces",
+        "detail": "A little shine.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🪶",
+        "title": "Simple meaningful pieces",
+        "detail": "Personal and subtle.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🧷",
+        "title": "Pins and unusual details",
+        "detail": "Show your creativity.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🎀",
+        "title": "Cute colorful accessories",
+        "detail": "Playful and sweet.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a perfect rainy-day activity.",
+    "hint": "The rain is tapping on the window.",
+    "choices": [
+      {
+        "emoji": "🎮",
+        "title": "Play games with friends",
+        "detail": "A fun little competition.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "📖",
+        "title": "Read or daydream",
+        "detail": "A world of your own.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎧",
+        "title": "Make a playlist or edit",
+        "detail": "Create the mood.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🧁",
+        "title": "Bake or watch a comfort show",
+        "detail": "Cozy from start to finish.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a favorite kind of compliment.",
+    "hint": "Which one would make your day?",
+    "choices": [
+      {
+        "emoji": "🌟",
+        "title": "You light up the room",
+        "detail": "Your energy is noticed.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🦋",
+        "title": "You see things differently",
+        "detail": "Your perspective matters.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎨",
+        "title": "You are so creative",
+        "detail": "Your ideas stand out.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "💗",
+        "title": "You make people feel welcome",
+        "detail": "Your kindness shines.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a dream creative project.",
+    "hint": "What would you love to make?",
+    "choices": [
+      {
+        "emoji": "🎬",
+        "title": "A fun mini video",
+        "detail": "A memorable little production.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "📔",
+        "title": "A scrapbook of moments",
+        "detail": "A collection of memories.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🖌️",
+        "title": "A big mixed-media artwork",
+        "detail": "Try every idea.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🧸",
+        "title": "A handmade gift",
+        "detail": "Something thoughtful.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a perfect evening sky.",
+    "hint": "Look up for a second.",
+    "choices": [
+      {
+        "emoji": "🌇",
+        "title": "A bright pink sunset",
+        "detail": "Colorful and glowing.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🌌",
+        "title": "A sky full of stars",
+        "detail": "Quiet and endless.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🌩️",
+        "title": "Dramatic clouds",
+        "detail": "A little mysterious.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🌙",
+        "title": "A soft moonlit evening",
+        "detail": "Calm and peaceful.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose a group-project role.",
+    "hint": "Everyone brings something different.",
+    "choices": [
+      {
+        "emoji": "📣",
+        "title": "Present the final idea",
+        "detail": "Bring the energy.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🔎",
+        "title": "Research the interesting details",
+        "detail": "Find the hidden gems.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🧠",
+        "title": "Come up with the creative concept",
+        "detail": "Think outside the box.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🤝",
+        "title": "Keep everyone included",
+        "detail": "Help the team work together.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Pick a dream celebration cake.",
+    "hint": "Just choose the look.",
+    "choices": [
+      {
+        "emoji": "🎂",
+        "title": "Colorful with lots of decorations",
+        "detail": "Fun and festive.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🍋",
+        "title": "Simple with fresh flavors",
+        "detail": "Light and lovely.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🖤",
+        "title": "Unexpected colors and design",
+        "detail": "A little different.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🍓",
+        "title": "Soft pastel with berries",
+        "detail": "Sweet and cozy.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "What do you want your next chapter to feel like?",
+    "hint": "Choose the energy.",
+    "choices": [
+      {
+        "emoji": "🚀",
+        "title": "Full of exciting opportunities",
+        "detail": "Ready for big moments.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🧭",
+        "title": "Open to new discoveries",
+        "detail": "Follow your curiosity.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "🎨",
+        "title": "Packed with creative ideas",
+        "detail": "Make something original.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "🌷",
+        "title": "Peaceful and full of joy",
+        "detail": "Enjoy the little things.",
+        "vibe": "soft"
+      }
+    ]
+  },
+  {
+    "title": "Choose your final vibe ingredient.",
+    "hint": "What energy feels most like you?",
+    "choices": [
+      {
+        "emoji": "⭐",
+        "title": "Confidence",
+        "detail": "Own your moment.",
+        "vibe": "main"
+      },
+      {
+        "emoji": "🦋",
+        "title": "Freedom",
+        "detail": "Do things your own way.",
+        "vibe": "indie"
+      },
+      {
+        "emoji": "⚡",
+        "title": "Creativity",
+        "detail": "Make ordinary things interesting.",
+        "vibe": "grunge"
+      },
+      {
+        "emoji": "💞",
+        "title": "Joy",
+        "detail": "Find magic in little things.",
+        "vibe": "soft"
+      }
+    ]
+  }
+];
+  {
+    title: "Pick the perfect after-school plan.",
+    hint: "Your free time, your rules.",
+    choices: [
+      { emoji:"🛍️", title:"Go somewhere fun", detail:"A little adventure, obviously.", vibe:"main" },
+      { emoji:"🎧", title:"Headphones and my own world", detail:"Music on, everyone else muted.", vibe:"indie" },
+      { emoji:"🖤", title:"Make something creative", detail:"Art, edits, photos, anything.", vibe:"grunge" },
+      { emoji:"🧸", title:"Cozy reset time", detail:"Comfy, cute, and unbothered.", vibe:"soft" }
+    ]
+  },
+  {
+    title: "Choose a dream bedroom detail.",
+    hint: "The little thing that makes it yours.",
+    choices: [
+      { emoji:"💿", title:"CDs and colorful posters", detail:"A wall with personality.", vibe:"main" },
+      { emoji:"🌙", title:"Soft lights and a music corner", detail:"A whole atmosphere.", vibe:"indie" },
+      { emoji:"📰", title:"Collages and messy-cool art", detail:"Collected, layered, original.", vibe:"grunge" },
+      { emoji:"🩷", title:"Plushies and pastel details", detail:"A happy little space.", vibe:"soft" }
+    ]
+  },
+  {
+    title: "Your playlist is mostly…",
+    hint: "Go with your first instinct.",
+    choices: [
+      { emoji:"💃", title:"Big confidence songs", detail:"The soundtrack to the entrance.", vibe:"main" },
+      { emoji:"🎸", title:"Indie discoveries", detail:"Songs that feel like a movie.", vibe:"indie" },
+      { emoji:"🥁", title:"Alt, rock, and bold sounds", detail:"A little edge, lots of energy.", vibe:"grunge" },
+      { emoji:"☁️", title:"Dreamy feel-good music", detail:"Soft sounds and sweet moods.", vibe:"soft" }
+    ]
+  },
+  {
+    title: "Pick a weekend outfit mood.",
+    hint: "Not a fashion rulebook. Just a vibe.",
+    choices: [
+      { emoji:"✨", title:"Statement outfit", detail:"Fun details and confidence.", vibe:"main" },
+      { emoji:"👖", title:"Effortless and vintage", detail:"Looks thrown together in the best way.", vibe:"indie" },
+      { emoji:"🧷", title:"Graphic tee and layers", detail:"A little rebellious, very you.", vibe:"grunge" },
+      { emoji:"🎀", title:"Comfy and cute", detail:"Soft textures and favorite pieces.", vibe:"soft" }
+    ]
+  },
+  {
+    title: "Choose a color combination.",
+    hint: "Which one would you save to a moodboard?",
+    choices: [
+      { emoji:"💗", title:"Pink + silver", detail:"Shiny, playful, iconic.", vibe:"main" },
+      { emoji:"🩵", title:"Blue + cream", detail:"Calm, dreamy, timeless.", vibe:"indie" },
+      { emoji:"🖤", title:"Black + burgundy", detail:"Moody, bold, expressive.", vibe:"grunge" },
+      { emoji:"💜", title:"Lavender + butter yellow", detail:"Sweet, sunny, and soft.", vibe:"soft" }
+    ]
+  },
+  {
+    title: "Pick your ideal photo dump.",
+    hint: "The camera roll tells a story.",
+    choices: [
+      { emoji:"📸", title:"Outfits, friends, and fun", detail:"Main-character memories.", vibe:"main" },
+      { emoji:"🌆", title:"Sunsets and random little moments", detail:"Finding beauty everywhere.", vibe:"indie" },
+      { emoji:"🎞️", title:"Blurry pics and cool details", detail:"Unfiltered creative energy.", vibe:"grunge" },
+      { emoji:"🌷", title:"Cute moments and cozy corners", detail:"A collection of happy things.", vibe:"soft" }
+    ]
+  },
+  {
+    title: "What's your final vibe ingredient?",
+    hint: "Choose the energy you want more of.",
+    choices: [
+      { emoji:"⭐", title:"Confidence", detail:"Taking up space and owning it.", vibe:"main" },
+      { emoji:"🦋", title:"Freedom", detail:"Doing things your own way.", vibe:"indie" },
+      { emoji:"⚡", title:"Creativity", detail:"Making ordinary things interesting.", vibe:"grunge" },
+      { emoji:"💞", title:"Joy", detail:"Finding magic in little things.", vibe:"soft" }
+    ]
+  }
+];
+
+const profiles = {
+  main: {
+    name:"The Main Character",
+    emoji:"💿",
+    description:"You bring the energy. You love a memorable moment, a good playlist, and making everyday life feel a little more iconic. Your vibe says: the story is happening right now.",
+    traits:["Confident energy","Playful","Expressive","Big-moment person"],
+    note:"Your signature move: turning an ordinary day into a highlight reel."
+  },
+  indie: {
+    name:"The Indie Dreamer",
+    emoji:"🌙",
+    description:"You notice the little things other people miss. You have your own taste, your own rhythm, and a talent for making simple moments feel meaningful.",
+    traits:["Independent","Curious","Dreamy","Original"],
+    note:"Your signature move: finding a new favorite song before everyone else."
+  },
+  grunge: {
+    name:"The Creative Rebel",
+    emoji:"🖤",
+    description:"You like things with personality. You mix ideas, make your own rules, and aren't interested in being a copy of anybody else.",
+    traits:["Creative","Bold","Unfiltered","Individual"],
+    note:"Your signature move: making something totally yours."
+  },
+  soft: {
+    name:"The Cozy Cutie",
+    emoji:"🧸",
+    description:"You bring a warm, feel-good energy. You appreciate comfort, thoughtful details, and the little things that make a day better.",
+    traits:["Kind energy","Imaginative","Chill","Thoughtful"],
+    note:"Your signature move: making your corner of the world feel special."
+  }
+};
+
+let currentQuestion = 0;
+let answers = [];
+
+const $ = id => document.getElementById(id);
+
+function showSection(id) {
+  ["welcome","quiz","resultSection"].forEach(section => $(section).classList.toggle("hidden", section !== id));
+}
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  $("questionCount").textContent = `QUESTION ${currentQuestion + 1} OF ${questions.length}`;
+  const percent = Math.round(((currentQuestion + 1) / questions.length) * 100);
+  $("percent").textContent = `${percent}%`;
+  $("progressFill").style.width = `${percent}%`;
+  $("questionTitle").textContent = q.title;
+  $("questionHint").textContent = q.hint;
+  $("choices").innerHTML = "";
+
+  q.choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice" + (answers[currentQuestion] === index ? " selected" : "");
+    button.innerHTML = `<span class="emoji">${choice.emoji}</span><strong></strong><small></small>`;
+    button.querySelector("strong").textContent = choice.title;
+    button.querySelector("small").textContent = choice.detail;
+    button.setAttribute("aria-pressed", answers[currentQuestion] === index ? "true" : "false");
+    button.addEventListener("click", () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+    $("choices").appendChild(button);
+  });
+
+  $("backBtn").style.visibility = currentQuestion === 0 ? "hidden" : "visible";
+  $("nextBtn").disabled = answers[currentQuestion] === undefined;
+  $("nextBtn").textContent = currentQuestion === questions.length - 1 ? "SEE MY VIBE ✦" : "NEXT →";
+}
+
+function showResult() {
+  const scores = {main:0, indie:0, grunge:0, soft:0};
+  answers.forEach((answer, questionIndex) => {
+    if (answer !== undefined) {
+      const selected = questions[questionIndex].choices[answer];
+      scores[selected.vibe]++;
+    }
+  });
+
+  // If there is a tie, the earliest matching answer wins.
+  const maxScore = Math.max(...Object.values(scores));
+  const tied = Object.keys(scores).filter(key => scores[key] === maxScore);
+  let winner = tied[0];
+  if (tied.length > 1) {
+    const tieAnswers = answers.map((answer, i) => questions[i].choices[answer].vibe).filter(vibe => tied.includes(vibe));
+    winner = tieAnswers[0] || winner;
+  }
+
+  const profile = profiles[winner];
+  $("resultEmoji").textContent = profile.emoji;
+  $("resultName").textContent = profile.name;
+  $("resultDescription").textContent = profile.description;
+  $("resultTraits").innerHTML = "";
+  profile.traits.forEach(trait => {
+    const chip = document.createElement("span");
+    chip.className = "trait";
+    chip.textContent = trait;
+    $("resultTraits").appendChild(chip);
+  });
+  $("resultNote").textContent = profile.note;
+  $("shareStatus").textContent = "";
+  showSection("resultSection");
+}
+
+$("startBtn").addEventListener("click", () => {
+  currentQuestion = 0;
+  answers = [];
+  showSection("quiz");
+  renderQuestion();
+});
+
+$("backBtn").addEventListener("click", () => {
+  if (currentQuestion > 0) currentQuestion--;
+  renderQuestion();
+});
+
+$("nextBtn").addEventListener("click", () => {
+  if (answers[currentQuestion] === undefined) return;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+});
+
+$("restartBtn").addEventListener("click", () => {
+  currentQuestion = 0;
+  answers = [];
+  showSection("welcome");
+});
+
+$("shareBtn").addEventListener("click", async () => {
+  const shareText = `I got ${$("resultName").textContent} on VIBE CHECK ♡ Take the quiz!`;
+  try {
+    if (navigator.share) {
+      await navigator.share({title:"My VIBE CHECK result", text:shareText});
+      $("shareStatus").textContent = "Shared! ♡";
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareText);
+      $("shareStatus").textContent = "Result copied! Paste it wherever you like. ♡";
+    } else {
+      $("shareStatus").textContent = shareText;
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") $("shareStatus").textContent = "You can screenshot your result to share it! ♡";
+  }
+});
+
+  </script>
+</body>
+</html>
